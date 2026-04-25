@@ -2,7 +2,33 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+Create a MySQL database, then apply the schema:
+
+```bash
+mysql -u root -p insurance_crm < db/schema.mysql.sql
+```
+
+Set `.env`:
+
+```bash
+MYSQL_DATABASE_URL="mysql://root:password@localhost:3306/insurance_crm"
+SESSION_SECRET="replace-this-with-at-least-32-random-characters"
+```
+
+Create an agent login. Generate a password hash:
+
+```bash
+node scripts/hash-password.mjs "your-password"
+```
+
+Then insert the agent:
+
+```sql
+insert into Agent (id, email, name, passwordHash)
+values (uuid(), 'agent@example.com', 'Agent', 'paste-generated-hash-here');
+```
+
+Run the development server:
 
 ```bash
 npm run dev
